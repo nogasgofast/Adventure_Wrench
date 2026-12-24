@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'Vault_Dialog.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.9.3
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -33,6 +33,25 @@ class Ui_Vault(object):
         self.verticalLayout_menu.setObjectName(u"verticalLayout_menu")
         self.verticalLayout_menu.setSizeConstraint(QLayout.SetMinimumSize)
         self.verticalLayout_menu.setContentsMargins(0, -1, -1, -1)
+        self.label = QLabel(Vault)
+        self.label.setObjectName(u"label")
+        self.label.setTextFormat(Qt.MarkdownText)
+        self.label.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+
+        self.verticalLayout_menu.addWidget(self.label)
+
+        self.pushButton_add_to_encounter = QPushButton(Vault)
+        self.pushButton_add_to_encounter.setObjectName(u"pushButton_add_to_encounter")
+        self.pushButton_add_to_encounter.setAutoDefault(False)
+
+        self.verticalLayout_menu.addWidget(self.pushButton_add_to_encounter)
+
+        self.pushButton_remove_from_encounter = QPushButton(Vault)
+        self.pushButton_remove_from_encounter.setObjectName(u"pushButton_remove_from_encounter")
+        self.pushButton_remove_from_encounter.setAutoDefault(False)
+
+        self.verticalLayout_menu.addWidget(self.pushButton_remove_from_encounter)
+
         self.label_2 = QLabel(Vault)
         self.label_2.setObjectName(u"label_2")
         self.label_2.setTextFormat(Qt.MarkdownText)
@@ -57,25 +76,6 @@ class Ui_Vault(object):
         self.pushButton_delete_selected_items.setAutoDefault(False)
 
         self.verticalLayout_menu.addWidget(self.pushButton_delete_selected_items)
-
-        self.label = QLabel(Vault)
-        self.label.setObjectName(u"label")
-        self.label.setTextFormat(Qt.MarkdownText)
-        self.label.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
-
-        self.verticalLayout_menu.addWidget(self.label)
-
-        self.pushButton_add_to_encounter = QPushButton(Vault)
-        self.pushButton_add_to_encounter.setObjectName(u"pushButton_add_to_encounter")
-        self.pushButton_add_to_encounter.setAutoDefault(False)
-
-        self.verticalLayout_menu.addWidget(self.pushButton_add_to_encounter)
-
-        self.pushButton_remove_from_encounter = QPushButton(Vault)
-        self.pushButton_remove_from_encounter.setObjectName(u"pushButton_remove_from_encounter")
-        self.pushButton_remove_from_encounter.setAutoDefault(False)
-
-        self.verticalLayout_menu.addWidget(self.pushButton_remove_from_encounter)
 
         self.verticalSpacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
 
@@ -113,7 +113,16 @@ class Ui_Vault(object):
 
     def retranslateUi(self, Vault):
         Vault.setWindowTitle(QCoreApplication.translate("Vault", u"DM Vault", None))
-        self.label_2.setText(QCoreApplication.translate("Vault", u"## Vault", None))
+        self.label.setText(QCoreApplication.translate("Vault", u"### Current Game", None))
+#if QT_CONFIG(tooltip)
+        self.pushButton_add_to_encounter.setToolTip(QCoreApplication.translate("Vault", u"Add Selected Items to the Turn Tracker", None))
+#endif // QT_CONFIG(tooltip)
+        self.pushButton_add_to_encounter.setText(QCoreApplication.translate("Vault", u"Copy", None))
+#if QT_CONFIG(tooltip)
+        self.pushButton_remove_from_encounter.setToolTip(QCoreApplication.translate("Vault", u"Remove Selected items from Turn Tracker", None))
+#endif // QT_CONFIG(tooltip)
+        self.pushButton_remove_from_encounter.setText(QCoreApplication.translate("Vault", u"Erase", None))
+        self.label_2.setText(QCoreApplication.translate("Vault", u"### The Vault", None))
 #if QT_CONFIG(tooltip)
         self.pushButton_acadamy.setToolTip(QCoreApplication.translate("Vault", u"add/edit templates usable in the shop.", None))
 #endif // QT_CONFIG(tooltip)
@@ -126,15 +135,6 @@ class Ui_Vault(object):
         self.pushButton_delete_selected_items.setToolTip(QCoreApplication.translate("Vault", u"Remove selected from current Encounter as well as DM Vault.", None))
 #endif // QT_CONFIG(tooltip)
         self.pushButton_delete_selected_items.setText(QCoreApplication.translate("Vault", u"Delete Item", None))
-        self.label.setText(QCoreApplication.translate("Vault", u"### Current Encounter", None))
-#if QT_CONFIG(tooltip)
-        self.pushButton_add_to_encounter.setToolTip(QCoreApplication.translate("Vault", u"Add Selected Items to Current Encounter", None))
-#endif // QT_CONFIG(tooltip)
-        self.pushButton_add_to_encounter.setText(QCoreApplication.translate("Vault", u"Copy to Combat", None))
-#if QT_CONFIG(tooltip)
-        self.pushButton_remove_from_encounter.setToolTip(QCoreApplication.translate("Vault", u"Remove Selected items from Current Encounter", None))
-#endif // QT_CONFIG(tooltip)
-        self.pushButton_remove_from_encounter.setText(QCoreApplication.translate("Vault", u"Erase from Combat", None))
         self.pushButton_back.setText(QCoreApplication.translate("Vault", u"<- Save (Esc)", None))
 #if QT_CONFIG(tooltip)
         self.listWidget_vault.setToolTip("")

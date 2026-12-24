@@ -11,6 +11,7 @@
   <metadata_license>MIT</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <url type="homepage">https://github.com/nogasgofast/Adventure_Wrench</url>
+  <url type="bugtracker">https://github.com/nogasgofast/Adventure_Wrench/issues</url>
   <content_rating type="oars-1.1" />
   <categories>
 	  <category>Game</category>
@@ -25,15 +26,15 @@
 	  <keyword>initiative</keyword>
   </keywords>
   <description>
-	  <p>Tired of needing an account for everything? Keep track of your turns and stat blocks for Dungeons and Dragons and other role playing games with this. No internet required. Use the built-in templates to throw togeather content from examples.</p>
+	  <p>Tired of needing an account for everything? Keep track of your turns and stat blocks for Dungeons and Dragons and other role playing games with this. No internet required. Use the built-in templates to throw together content from examples.</p>
   </description>
   <screenshots>
     <screenshot type="default" xml:lang="en">
-      <caption>Turn tracking, with HP and initiative 5e style</caption>
+      <caption>Flexible turn tracking</caption>
       <image>https://www.nogasgofast.net/wp-content/uploads/2026/05/Screenshot-From-2026-05-25-09-57-38.png</image>
     </screenshot>
     <screenshot xml:lang="en">
-      <caption>A vault to keep pre-built charactors, monsters, and traps. Or lore</caption>
+      <caption>A vault to keep NPC's, monsters, traps, roll-tables and lore</caption>
       <image>https://www.nogasgofast.net/wp-content/uploads/2026/05/Screenshot-From-2026-05-25-11-54-52.png</image>
     </screenshot>
     <screenshot xml:lang="en">
@@ -41,19 +42,19 @@
       <image>https://www.nogasgofast.net/wp-content/uploads/2026/02/Screenshot-From-2026-02-09-10-21-37.png</image>
     </screenshot>
     <screenshot xml:lang="en">
-      <caption>A library of pre-built templates for users to play with and learn from</caption>
+      <caption>A library of templates for users to play with and learn from</caption>
       <image>https://www.nogasgofast.net/wp-content/uploads/2026/02/Screenshot-From-2026-02-09-12-38-28.png</image>
     </screenshot>
   </screenshots>
   <releases>
-    <release version="3.0.6" date="2026-10-11">
+    <release version="3.0.7" date="2026-10-11">
     <description>
       <p>Latest</p>
       <ul>
-        <li>Notes in github release</li>
+        <li>Notes in the Github release</li>
       </ul>
     </description>
-    <url>https://github.com/nogasgofast/Adventure_Wrench/releases/tag/v3.0.6</url>
+    <url>https://github.com/nogasgofast/Adventure_Wrench/releases/tag/v3.1.0</url>
     </release>
   </releases>
   <developer id="net.nogasgofast">

@@ -3,7 +3,7 @@
  <class>Settings</class>
  <widget class="QDialog" name="Settings">
   <property name="windowModality">
-   <enum>Qt::WindowModal</enum>
+   <enum>Qt::NonModal</enum>
   </property>
   <property name="geometry">
    <rect>
@@ -20,6 +20,35 @@
    <string notr="true"/>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QLabel" name="label">
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;style&gt; a { color: #edbcb4;}&lt;/style&gt;&lt;p&gt;Links&lt;br/&gt;&lt;a href=&quot;https://www.nogasgofast.net/adventure-wrench/&quot;&gt;Project Website tutorial and examples&lt;/a&gt;&lt;br /&gt;
+&lt;a href=&quot;https://github.com/nogasgofast/Adventure_Wrench/issues/new?labels=question&quot;&gt;Ask Questions&lt;/a&gt;&lt;br /&gt;
+&lt;a href=&quot;https://github.com/nogasgofast/Adventure_Wrench/issues/new?labels=enhancement&quot;&gt;Leave Feedback&lt;/a&gt;&lt;br /&gt;
+&lt;a href=&quot;https://ko-fi.com/adventure_wrench&quot;&gt;Tip the hat or toss a coin&lt;/a&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+     </property>
+     <property name="textFormat">
+      <enum>Qt::AutoText</enum>
+     </property>
+     <property name="openExternalLinks">
+      <bool>true</bool>
+     </property>
+     <property name="textInteractionFlags">
+      <set>Qt::LinksAccessibleByKeyboard|Qt::LinksAccessibleByMouse</set>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="pushButton_player_view">
+     <property name="text">
+      <string>Open Player View</string>
+     </property>
+    </widget>
+   </item>
    <item>
     <widget class="QLabel" name="label_TemplateEdit">
      <property name="text">

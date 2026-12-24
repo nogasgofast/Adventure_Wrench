@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>800</width>
-    <height>777</height>
+    <height>976</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -103,20 +103,20 @@ QCheckBox::indicator:unchecked {
          <string notr="true"/>
         </property>
         <property name="text">
-         <string>## Current Game</string>
+         <string>## Current Campagin</string>
         </property>
         <property name="textFormat">
-         <enum>Qt::MarkdownText</enum>
+         <enum>Qt::TextFormat::MarkdownText</enum>
         </property>
         <property name="alignment">
-         <set>Qt::AlignCenter</set>
+         <set>Qt::AlignmentFlag::AlignCenter</set>
         </property>
        </widget>
       </item>
       <item>
        <spacer name="horizontalSpacer">
         <property name="orientation">
-         <enum>Qt::Horizontal</enum>
+         <enum>Qt::Orientation::Horizontal</enum>
         </property>
         <property name="sizeHint" stdset="0">
          <size>
@@ -157,32 +157,22 @@ QCheckBox::indicator:unchecked {
            <string notr="true"/>
           </property>
           <property name="selectionMode">
-           <enum>QAbstractItemView::ExtendedSelection</enum>
+           <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
           </property>
           <property name="viewMode">
-           <enum>QListView::ListMode</enum>
+           <enum>QListView::ViewMode::ListMode</enum>
           </property>
-          <item>
-           <property name="text">
-            <string>&gt;&gt; Player 1  HP: 300</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Player 2 HP: 300 ****xxxoooooyyy</string>
-           </property>
-          </item>
          </widget>
         </item>
        </layout>
       </item>
       <item>
-       <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0">
+       <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0">
         <property name="spacing">
          <number>6</number>
         </property>
         <property name="sizeConstraint">
-         <enum>QLayout::SetNoConstraint</enum>
+         <enum>QLayout::SizeConstraint::SetNoConstraint</enum>
         </property>
         <property name="rightMargin">
          <number>9</number>
@@ -207,7 +197,14 @@ height: 40px;
 }</string>
           </property>
           <property name="text">
-           <string>Advance Initiative</string>
+           <string>Advance Turn</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_5">
+          <property name="text">
+           <string>Item:</string>
           </property>
          </widget>
         </item>
@@ -219,6 +216,9 @@ height: 40px;
           <property name="text">
            <string>New</string>
           </property>
+          <property name="icon">
+           <iconset theme="list-add"/>
+          </property>
          </widget>
         </item>
         <item>
@@ -229,15 +229,18 @@ height: 40px;
           <property name="text">
            <string>Vault</string>
           </property>
+          <property name="icon">
+           <iconset theme="document-open"/>
+          </property>
          </widget>
         </item>
         <item>
          <spacer name="verticalSpacer">
           <property name="orientation">
-           <enum>Qt::Vertical</enum>
+           <enum>Qt::Orientation::Vertical</enum>
           </property>
           <property name="sizeType">
-           <enum>QSizePolicy::MinimumExpanding</enum>
+           <enum>QSizePolicy::Policy::MinimumExpanding</enum>
           </property>
           <property name="sizeHint" stdset="0">
            <size>
@@ -253,13 +256,13 @@ height: 40px;
            <string notr="true"/>
           </property>
           <property name="text">
-           <string>### Selected Item:</string>
+           <string>Selected Item(s):</string>
           </property>
           <property name="textFormat">
-           <enum>Qt::MarkdownText</enum>
+           <enum>Qt::TextFormat::MarkdownText</enum>
           </property>
           <property name="alignment">
-           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+           <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
           </property>
          </widget>
         </item>
@@ -280,10 +283,10 @@ height: 40px;
              <string notr="true"/>
             </property>
             <property name="text">
-             <string>Initiative</string>
+             <string>Priority</string>
             </property>
             <property name="alignment">
-             <set>Qt::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignCenter</set>
             </property>
            </widget>
           </item>
@@ -307,10 +310,10 @@ height: 40px;
              <string notr="true"/>
             </property>
             <property name="text">
-             <string>HP</string>
+             <string>Health</string>
             </property>
             <property name="alignment">
-             <set>Qt::AlignCenter</set>
+             <set>Qt::AlignmentFlag::AlignCenter</set>
             </property>
            </widget>
           </item>
@@ -487,18 +490,8 @@ height: 40px;
           <property name="text">
            <string>Remove</string>
           </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_2">
-          <property name="styleSheet">
-           <string notr="true"/>
-          </property>
-          <property name="text">
-           <string>Status labels:</string>
-          </property>
-          <property name="textFormat">
-           <enum>Qt::MarkdownText</enum>
+          <property name="icon">
+           <iconset theme="list-remove"/>
           </property>
          </widget>
         </item>
@@ -579,10 +572,10 @@ height: 40px;
         <item>
          <spacer name="verticalSpacer_2">
           <property name="orientation">
-           <enum>Qt::Vertical</enum>
+           <enum>Qt::Orientation::Vertical</enum>
           </property>
           <property name="sizeType">
-           <enum>QSizePolicy::MinimumExpanding</enum>
+           <enum>QSizePolicy::Policy::MinimumExpanding</enum>
           </property>
           <property name="sizeHint" stdset="0">
            <size>
@@ -593,29 +586,67 @@ height: 40px;
          </spacer>
         </item>
         <item>
+         <widget class="QLabel" name="label">
+          <property name="text">
+           <string>Saved Campagins:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
          <layout class="QHBoxLayout" name="horizontalLayout_5">
           <item>
            <widget class="QPushButton" name="pushButton_switch_game">
-            <property name="text">
-             <string>Switch Game</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="pushButton_settings">
             <property name="toolTip">
-             <string>Settings</string>
+             <string>Save changes and switch to new campagin</string>
             </property>
             <property name="text">
-             <string/>
+             <string>Switch</string>
             </property>
             <property name="icon">
-             <iconset theme="accessories-text-editor">
-              <normaloff>.</normaloff>.</iconset>
+             <iconset theme="document-open"/>
             </property>
            </widget>
           </item>
          </layout>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_new_game">
+          <property name="toolTip">
+           <string>Save changes and create a new blank campaign</string>
+          </property>
+          <property name="text">
+           <string>New</string>
+          </property>
+          <property name="icon">
+           <iconset theme="list-add"/>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_copy_game">
+          <property name="toolTip">
+           <string>Copy this campagin and swith to the new one.</string>
+          </property>
+          <property name="text">
+           <string>Copy</string>
+          </property>
+          <property name="icon">
+           <iconset theme="edit-copy"/>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_settings">
+          <property name="toolTip">
+           <string>Settings &amp; Feedback</string>
+          </property>
+          <property name="text">
+           <string>Settings + Help</string>
+          </property>
+          <property name="icon">
+           <iconset theme="preferences-desktop"/>
+          </property>
+         </widget>
         </item>
         <item>
          <widget class="QLabel" name="label_version">
@@ -626,7 +657,7 @@ height: 40px;
            <bool>true</bool>
           </property>
           <property name="textInteractionFlags">
-           <set>Qt::LinksAccessibleByKeyboard|Qt::LinksAccessibleByMouse</set>
+           <set>Qt::TextInteractionFlag::LinksAccessibleByKeyboard|Qt::TextInteractionFlag::LinksAccessibleByMouse</set>
           </property>
          </widget>
         </item>

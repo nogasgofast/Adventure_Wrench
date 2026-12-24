@@ -13,6 +13,7 @@ class SettingsDialog(QDialog):
         self.ui = Ui_Settings()
         self.ui.setupUi(self)
         self.ui.pushButton_back.clicked.connect(self.save_and_close)
+        self.ui.pushButton_player_view.clicked.connect(self.main.ui_pv.show)
         self.default_templ = '''AC: <>
 STR: 10    DEX: 10    CON: 10    WIS: 10    INT: 10    CHA: 10
 
@@ -38,6 +39,7 @@ STR: 10    DEX: 10    CON: 10    WIS: 10    INT: 10    CHA: 10
         else:
             default_save_dir = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation)
 
+        print(default_save_dir)
         for fname in os.listdir(default_save_dir):
             if '.ini' in fname[-4:]:
                 cbox_sys.addItem(fname[:-4])

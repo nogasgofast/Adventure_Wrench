@@ -1,6 +1,7 @@
 #!/bin/env python
 
 import sys, os, shutil
+from pathlib import Path
 import requests
 import configparser
 import sqlite3
@@ -8,10 +9,13 @@ from ui.Main_Window import Ui_MainWindow
 from PySide6.QtWidgets import (QApplication, QMainWindow,
                               QListWidgetItem,
                               QProgressBar,
+                              QInputDialog,
                               QMessageBox, QFileDialog,
-                              QStyle,QLabel)
+                              QStyle,QLabel,QLineEdit)
 from PySide6.QtGui import QBrush, QColor, QIcon
-from PySide6.QtCore import QStandardPaths 
+from PySide6.QtCore import (Qt, QStandardPaths, 
+                            QAbstractListModel, QModelIndex,
+                            QUrl )
 # from pony.orm import db_session, commit
 from pony.orm import *
 from lib.aw_db import database_factory
@@ -19,9 +23,9 @@ from lib.schema_upgrades import upgrade_db
 from Player import PlayerDialog
 from Vault import VaultDialog
 from Settings import SettingsDialog
+from Player_View import PlayerViewDialog
 from jinja2 import Environment, FileSystemLoader
 from myWidgets import GProgressBar, GDisplayWidget
-
 
 
 
@@ -29,7 +33,7 @@ class MainWindow(QMainWindow):
     def __init__(self, parent=None):
         super().__init__(parent)
         # read config
-        self.debug = False
+        self.debug = True
         self.config_setup()
         self.Initiative_Icon = QStyle.StandardPixmap.SP_MediaSeekForward
         self.isAlarmDisplayed = False
@@ -37,6 +41,7 @@ class MainWindow(QMainWindow):
         # initialize views.
         self.ui_vault = VaultDialog(self)
         self.ui_p = PlayerDialog(self)
+        self.ui_pv = PlayerViewDialog(self)
         self.ui_s = SettingsDialog(self)
         self.ui_s.update()
         # Window Modal is set in the designer. Or should be
@@ -44,7 +49,7 @@ class MainWindow(QMainWindow):
 
         # connect views to button logic
         self.ui.pushButton_settings.clicked.connect(self.ui_s.show)
-        self.ui.pushButton_switch_game.clicked.connect(self.switch_game)
+        self.ui.pushButton_switch_game.clicked.connect(lambda: self.switch_game(None))
         self.ui.pushButton_vault.clicked.connect(self.ui_vault.show)
         self.ui.pushButton_players.clicked.connect(self.ui_p.add_player)
         self.ui.pushButton_Inititave.clicked.connect(self.advance_initiative)
@@ -69,6 +74,8 @@ class MainWindow(QMainWindow):
                             lambda: self.update_icon('death_save_success', 3))
         self.ui.pushButton_kill.clicked.connect(self.kill)
         self.ui.pushButton_remove.clicked.connect(self.remove)
+        self.ui.pushButton_new_game.clicked.connect(self.new_game)
+        self.ui.pushButton_copy_game.clicked.connect(self.copy_game)
 
         self.ui.listWidget_Encounter.itemDoubleClicked.connect(self.ui_p.update_player)
         self.ui.listWidget_Encounter.itemSelectionChanged.connect(
@@ -83,6 +90,80 @@ class MainWindow(QMainWindow):
         self.load_session()
 
 
+    def copy_game(self):
+        # Get a new name to use with the new campaign
+
+        file_name, ok = QInputDialog.getText(self,
+                                             "Copy CAmpaign",
+                                             "Name:",
+                                             QLineEdit.EchoMode.Normal,
+                                             f"{self.game_name}_copy")
+
+        
+        if ok and file_name.strip():
+            # Build the path and then copy the default example into here.
+            db_seed_file = self.default_save_dir + f'/{self.game_name}.sqlite'
+            save_path = self.default_save_dir + f'/{file_name.strip()}.sqlite'
+            if not (os.path.isfile(save_path) or db_seed_file == save_path):
+                shutil.copyfile(db_seed_file, save_path)
+                # Save the new file name into the config file 
+                self.config_file['Game'] = { 'db': save_path }
+                with open(self.config_name, 'w') as fh:
+                    self.config_file.write(fh)
+                # Reload config
+                self.switch_game(save_path)
+            else:
+                target_path = Path(f"{save_path}").resolve()
+                file_url = QUrl.fromLocalFile(str(target_path.parent)).toString()
+                msg_box = QMessageBox(self)
+                msg_box.setIcon(QMessageBox.Critical)
+                msg_box.setWindowTitle("I REFUSE!")
+                msg_box.setTextFormat(Qt.RichText)
+                msg_box.setTextInteractionFlags(Qt.TextBrowserInteraction)
+                msg_box.setText(f'''That file exists already.:\n'''
+                                f'''<a href="{file_url}">Open {target_path.name}</a>''')
+                msg_box.setStandardButtons(QMessageBox.Ok)
+                msg_box.exec()
+        
+
+
+    def new_game(self):
+        # Get a new name to use with the new campaign
+        qid = QInputDialog()
+        file_name, ok = qid.getText(
+                                    self,
+                                    "New Campaign",
+                                    "Name: ",
+                                    QLineEdit.EchoMode.Normal,
+                                    "New Campaign",)
+
+
+        if ok and file_name.strip():
+            # Build the path and then copy the default example into here.
+            db_seed_file = self.default_app_path + '/default.sqlite'
+            save_path = self.default_save_dir + f'/{file_name.strip()}.sqlite'
+            if not os.path.isfile(save_path):
+                shutil.copyfile(db_seed_file, save_path)
+                # Save the new file name into the config file 
+                self.config_file['Game'] = { 'db': save_path }
+                with open(self.config_name, 'w') as fh:
+                    self.config_file.write(fh)
+                # Reload config
+                self.switch_game(save_path)
+            else:
+                target_path = Path(f"{save_path}").resolve()
+                file_url = QUrl.fromLocalFile(str(target_path.parent)).toString()
+                msg_box = QMessageBox(self)
+                msg_box.setIcon(QMessageBox.Critical)
+                msg_box.setWindowTitle("I REFUSE!")
+                msg_box.setTextFormat(Qt.RichText)
+                msg_box.setTextInteractionFlags(Qt.TextBrowserInteraction)
+                msg_box.setText(f'''That file exists already.:\n'''
+                                f'''<a href="{file_url}">Open {target_path.name}</a>''')
+                msg_box.setStandardButtons(QMessageBox.Ok)
+                msg_box.exec()
+
+
     def config_setup(self):
         # quit("program debug halt -3")
         # ~/.config/<app id>.ini
@@ -90,22 +171,26 @@ class MainWindow(QMainWindow):
         self.db = database_factory()
 
         if self.debug == True:
-            self.config_name = './awconfig.ini'
-            self.default_save_dir = './save'
+            self.config_name = './test/awconfig.ini'
+            self.default_save_dir = './test/save'
+            self.default_app_path = './save'
         else:
             self.config_name = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppConfigLocation)
             self.default_save_dir = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.AppDataLocation)
             self.default_app_path = os.path.dirname(os.path.realpath(__file__)) + '/save'
-            if not os.path.exists(self.default_save_dir):
-                os.mkdir(self.default_save_dir)
-            if 'library.zip' in self.default_app_path:
-                self.default_app_path = 'save'
-            for f in os.listdir(self.default_app_path):
-                full_p = os.path.join(self.default_app_path , f)
-                if os.path.isfile(full_p) and not os.path.isfile(f'{self.default_save_dir}/{f}'):
-                    shutil.copyfile(full_p, f'{self.default_save_dir}/{f}')
 
+        if not os.path.exists(self.default_save_dir):
+            os.mkdir(self.default_save_dir)
+        print(self.default_app_path)
+        if 'library.zip' in self.default_app_path:
+            self.default_app_path = 'save'
+            print(f"default changed to {self.default_app_path}")
+        for f in os.listdir(self.default_app_path):
+            full_p = os.path.join(self.default_app_path , f)
+            if os.path.isfile(full_p) and not os.path.isfile(f'{self.default_save_dir}/{f}'):
+                shutil.copyfile(full_p, f'{self.default_save_dir}/{f}')
         self.db_default_name = self.default_save_dir + '/default.sqlite'
+
         self.config_file = configparser.ConfigParser()
         self.config_file.read(self.config_name)
 
@@ -117,13 +202,13 @@ class MainWindow(QMainWindow):
                 self.config_file.write(fh)
             db_file = self.db_default_name
         try:
-            # connect to database and try to create missing items if needed.
+            # connect to database and if blank go ahead and make an empty database?
             self.db.bind(provider="sqlite", filename=db_file, create_db=True)
             self.db.generate_mapping(create_tables=True)
         except pony.orm.dbapiprovider.OperationalError as e:
             print("entered Exception")
             print(db_file)
-            # detected a currupt or out of date database, attempting upgrade.
+            # detected a bad or out of date database, attempting upgrade.
             del(self.db)
             upgrade_db(e, db_file)
             self.config_setup()
@@ -133,11 +218,11 @@ class MainWindow(QMainWindow):
             raise e
 
         # Setting the game name based on the save file name.
-        game_name = os.path.basename(db_file)
-        game_name = os.path.splitext(game_name)[0]
+        self.game_name = os.path.basename(db_file)
+        self.game_name = os.path.splitext(self.game_name)[0]
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
-        self.ui.label_current_game.setText(f'Current Game: {game_name}')
+        self.ui.label_current_game.setText(f'Current Game: {self.game_name}')
 
         # Initialize the PnP system type
         with db_session:
@@ -175,11 +260,13 @@ class MainWindow(QMainWindow):
 
 
 
-    def switch_game(self):
-        file_path, filtered_by = QFileDialog.getOpenFileName(self,
-                                                 "Switch Game",
-                                                 self.default_save_dir,
-                                                 "sqlite databases (*.sqlite)")
+    def switch_game(self, file_path=None):
+        if file_path is None:
+            file_path, filtered_by = QFileDialog.getOpenFileName(self,
+                                                     "Switch Game",
+                                                     self.default_save_dir,
+                                                     "sqlite databases (*.sqlite)")
+
         if file_path:
             try:
                 # print(file_path)
@@ -210,8 +297,8 @@ class MainWindow(QMainWindow):
                 self.ui_vault.ui_acadamy.load_acadamy()
                 self.load_session()
                 # just use the name not the extention here
-                game_name = os.path.splitext(os.path.basename(file_path))[0]
-                self.ui.label_current_game.setText(f'Current Game: {game_name}')
+                self.game_name = os.path.splitext(os.path.basename(file_path))[0]
+                self.ui.label_current_game.setText(f'Current Game: {self.game_name}')
             except Exception as e:
                 print(f"Failed to load: {e}")
                 raise e
@@ -268,6 +355,7 @@ class MainWindow(QMainWindow):
     def remove(self, selection=False):
         remove_these = []
         E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
         if not selection:
             for row in range(0, E.count()):
                 if E.item(row) and E.item(row).isSelected():
@@ -288,6 +376,7 @@ class MainWindow(QMainWindow):
                 break
             # print('deleting')
             if E.item(row):
+                deletion = V.takeItem(row)
                 deletion = E.takeItem(row)
                 dbObj = self.db.Active[deletion.dbObj.id]
                 dbObj.delete()
@@ -297,18 +386,41 @@ class MainWindow(QMainWindow):
     @db_session
     def kill(self):
         E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
+
         for row in range(0, E.count()):
             if E.item(row).isSelected():
                 item = E.item(row)
+                replicant = V.item(row)
                 item.dbObj = self.db.Active[item.dbObj.id]
                 if item.dbObj.count > 1 and sum(item.dbObj.group_hp) > 0:
                     groupHP = [ 0 for x in item.dbObj.group_hp if x > 0 ]
                     item.dbObj.group_hp = groupHP
                     item.dbObj.count = len(groupHP)
                     self.update_encounter_text(item)
+                    self.update_encounter_text(replicant)
                 elif item.dbObj.hp:
                     item.dbObj.hp = 0
                     self.update_encounter_text(item)
+                    self.update_encounter_text(replicant)
+
+
+    def populate_view_widgets(list_view, update_text_fn, is_player_view=False):
+        model = list_view.model()
+        for row in range(model.rowCount()):
+            idx = model.index(row, 0)
+            db_obj = idx.data(DB_OBJ_ROLE)
+            
+            widget = GDisplayWidget()
+            max_hp = db_obj.max_hp if db_obj.max_hp else db_obj.hp
+            widget.pbar.setRange(0, max_hp)
+            
+            # Optionally hide exact HP numbers or secret notes on the player view
+            if is_player_view:
+                widget.pbar.setTextVisible(False)
+                
+            update_text_fn(widget, db_obj, is_player_view=is_player_view)
+            list_view.setIndexWidget(idx, widget)
 
 
     @db_session
@@ -316,8 +428,10 @@ class MainWindow(QMainWindow):
         # print("load_session")
         all_Active = self.db.Active.select()
         E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
         E.clear()
-        for thing in all_Active:
+        V.clear()
+        def addTrackerItem(thing, Qlist):
             item = QListWidgetItem()
             item.dbObj = thing
             item.vbox = GDisplayWidget()
@@ -330,14 +444,17 @@ class MainWindow(QMainWindow):
             item.setSizeHint(item.vbox.sizeHint())
             item.isSessionInitiative = False
 
-            E.addItem(item)
-            E.setItemWidget(item, item.vbox)
+            Qlist.addItem(item)
+            Qlist.setItemWidget(item, item.vbox)
+
+        for thing in all_Active:
+            addTrackerItem(thing, E)
+            addTrackerItem(thing, V)
 
 
     @db_session
     def selection_update(self):
         # print("selection_update")
-        # TODO switch to signal blocking here.
         for row in range(0, self.ui.listWidget_Encounter.count()):
             item = self.ui.listWidget_Encounter.item(row)
             item.dbObj = self.db.Active[item.dbObj.id]
@@ -371,24 +488,29 @@ class MainWindow(QMainWindow):
     def update_initiative(self):
         # print("update_initiative")
         E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
         for row in range(0, E.count()):
             if E.item(row).isSelected():
                 init_value = self.ui.spinBox_main_initiative.value()
                 item = E.item(row)
+                replicant = V.item(row)
                 item.dbObj = self.db.Active[item.dbObj.id]
                 item.dbObj.initiative = init_value
                 commit()
                 self.update_encounter_text(item)
+                self.update_encounter_text(replicant)
 
 
     @db_session
     def spinbox_update_hp(self):
         # print("spinbox_update_hp")
         E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
         newHP = self.ui.spinBox_main_hp.value()
         for row in range(0, E.count()):
             if E.item(row).isSelected():
                 item = E.item(row)
+                replicant = V.item(row)
                 item.dbObj = self.db.Active[item.dbObj.id]
                 if item.dbObj.count > 1:
                    all_hp = item.dbObj.group_hp
@@ -415,14 +537,19 @@ class MainWindow(QMainWindow):
                     item.dbObj.max_hp = newHP
                 commit()
                 self.update_encounter_text(item)
+                self.update_encounter_text(replicant)
+
 
 
     @db_session
     def change_hp(self, diff):
         # print("diff_thing")
-        for row in range(0, self.ui.listWidget_Encounter.count()):
-            if self.ui.listWidget_Encounter.item(row).isSelected():
-                item = self.ui.listWidget_Encounter.item(row)
+        E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
+        for row in range(0, E.count()):
+            if E.item(row).isSelected():
+                item = E.item(row)
+                replicant = V.item(row)
                 item.dbObj = self.db.Active[item.dbObj.id]
                 if len(item.dbObj.group_hp) > 1:
                     groupHP = item.dbObj.group_hp
@@ -441,32 +568,39 @@ class MainWindow(QMainWindow):
                         item.dbObj.max_hp = hp
                 commit()
                 self.update_encounter_text(item)
+                self.update_encounter_text(replicant)
 
     @db_session
     def toggle_expand(self):
         # print("toggle_expand")
         E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
         for row in range(0, E.count()):
             if E.item(row).isSelected():
                 item = E.item(row)
+                replicant = V.item(row)
                 if item.dbObj.count > 1:
                     self.expands(item, row)
+                    self.expands(replicant, row)
                     # print('func toggle expand')
                     E.item(row).setSelected(False)
                     E.takeItem(row)
+                    V.takeItem(row)
                     item.dbObj.delete()
                     break
                 else:
-                    self.collapse(item, row)
+                    self.collapse(item, replicant, row)
                     break
 
     @db_session
     def expands(self, item, row):
         # print("start expands")
+        E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
         item.dbObj = self.db.Active[item.dbObj.id]
         isSessionInitiative = item.isSessionInitiative
         # print("for each hp in group_hp")
-        for hp in item.dbObj.group_hp:
+        def computePerList(hp, Qlist):
             # print("creating QprogressBar")
             pbar = QProgressBar()
             description = QLabel()
@@ -500,25 +634,29 @@ class MainWindow(QMainWindow):
             # print("Update item text")
             self.update_encounter_text(newItem)
             # print("insert item into list")
-            self.ui.listWidget_Encounter.insertItem((row + 1), newItem)
+            Qlist.insertItem((row + 1), newItem)
             # print("set item widget")
-            self.ui.listWidget_Encounter.setItemWidget(newItem, newItem.vbox)
+            Qlist.setItemWidget(newItem, newItem.vbox)
         # print("finish expands")
+        for hp in item.dbObj.group_hp:
+            computePerList(hp, E)
+            computePerList(hp, V)
 
     @db_session
-    def collapse(self, item, inRow):
+    def collapse(self, item, replicant, inRow):
+        E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
         # print("starting collapse")
         viewObj = self.db.Active[item.dbObj.id]
         session_initiative = 0
         name = viewObj.name
         group = []
         isSessionInitiative = False
-        encounter_view = self.ui.listWidget_Encounter
         # print("for each item in init list")
-        for row in range(0, encounter_view.count()):
-            if encounter_view.item(row).isSelected():
+        for row in range(0, E.count()):
+            if E.item(row).isSelected():
                 # print("if it is selected")
-                rowItem = encounter_view.item(row)
+                rowItem = E.item(row)
                 rowObj = self.db.Active[rowItem.dbObj.id]
                 if rowItem.isSessionInitiative:
                     # print("and is on initiative, copy session_initiative")
@@ -533,18 +671,18 @@ class MainWindow(QMainWindow):
         # print("for each item in group")
         for row in group:
             # print("record item and send stats to viewObj")
-            rowItem = encounter_view.item(row)
+            rowItem = E.item(row)
             rowObj = self.db.Active[rowItem.dbObj.id]
             # punt the initiative up the list one if this 
             # item has the Initiative and will be deleted.
             if rowItem.isSessionInitiative:
-                nextItem = encounter_view.item(row - 1)
+                nextItem = E.item(row - 1)
                 if nextItem:
                     nextItem.isSessionInitiative = True
                     nextItem.setIcon(self.style().standardIcon(self.Initiative_Icon))
             groupHP.append(rowObj.hp)
             # print('remove each item')
-            encounter_view.takeItem(row)
+            E.takeItem(row)
             rowObj.delete()
             # print(f'removed {row}')
         # include the item slected as well.
@@ -558,8 +696,8 @@ class MainWindow(QMainWindow):
         commit()
         # print('update text')
         self.update_encounter_text(item)
+        self.update_encounter_text(replicant)
         # print('collapes done')
-
 
     @db_session
     def advance_initiative(self):
@@ -583,6 +721,8 @@ class MainWindow(QMainWindow):
         # Find the selection
         initiative_groups = list()
         E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
+
         for row in range(0, E.count()):
             item = E.item(row)
             item.dbObj = self.db.Active[item.dbObj.id]
@@ -594,6 +734,7 @@ class MainWindow(QMainWindow):
                 # print("last initiative:",  item.dbObj.initiative)
                 E.item(row).isSessionInitiative = False
                 E.item(row).vbox.setIcon(None)
+                V.item(row).vbox.setIcon(None)
                 selection_initiative = item.dbObj.initiative
 
         # beyond this point we can assume 
@@ -632,6 +773,7 @@ class MainWindow(QMainWindow):
                    E.item(row).isSessionInitiative = True
                    icon = self.style().standardIcon(self.Initiative_Icon)
                    E.item(row).vbox.setIcon(icon)
+                   V.item(row).vbox.setIcon(icon)
                    isTop = False
                # check every item in the target group for alarms to run.
                if item.dbObj.initiative == target_group and item.dbObj.isAlarm:
@@ -644,9 +786,11 @@ class MainWindow(QMainWindow):
         elif E.item(0):
             # print("why am i here?")
             item = E.item(0)
+            replicant = V.item(0)
             item.isSessionInitiative = True
             # icon = self.style().standardIcon(None)
             item.vbox.setIcon(None)
+            replicant.vbox.setIcon(None)
             item.dbObj = self.db.Active[item.dbObj.id]
             if item.dbObj.isAlarm:
                 toggle_alarm(f"Alarm {item.dbObj.name}")
@@ -657,6 +801,7 @@ class MainWindow(QMainWindow):
     def sort_initiative(self):
         # print("sort_initiative")
         E = self.ui.listWidget_Encounter
+        V = self.ui_pv.ui.listWidget_PlayerView
         Initiatives = []
         order = []
         for row in range(0, E.count()):
@@ -665,33 +810,36 @@ class MainWindow(QMainWindow):
             Initiatives.append(item.dbObj.initiative)
         Initiatives.sort()
         Initiatives.reverse()
-        for init in Initiatives:
-            for row in range(0, E.count()):
-                item = E.item(row)
-                item.dbObj = self.db.Active[item.dbObj.id]
-                if item.dbObj.initiative == init:
-                    widget = E.itemWidget(E.item(row)) 
-                    E.removeItemWidget(E.item(row))
-                    item = E.takeItem(row)
-                    tup = (item, widget)
-                    order.append(tup)
-                    break
-        for tup in order:
-            thing = tup[0].dbObj
-            item = QListWidgetItem()
-            item.dbObj = thing
-            item.vbox = GDisplayWidget()
-            if thing.max_hp:
-                item.vbox.pbar.setRange(0, thing.max_hp)
-            else:
-                item.vbox.pbar.setRange(0, thing.hp)
-            self.update_encounter_text(item)
+        def listOrderSet(Initiatives, Qlist):
+            for init in Initiatives:
+                for row in range(0, Qlist.count()):
+                    item = E.item(row)
+                    item.dbObj = self.db.Active[item.dbObj.id]
+                    if item.dbObj.initiative == init:
+                        widget = Qlist.itemWidget(Qlist.item(row)) 
+                        Qlist.removeItemWidget(Qlist.item(row))
+                        item = Qlist.takeItem(row)
+                        tup = (item, widget)
+                        order.append(tup)
+                        break
+            for tup in order:
+                thing = tup[0].dbObj
+                item = QListWidgetItem()
+                item.dbObj = thing
+                item.vbox = GDisplayWidget()
+                if thing.max_hp:
+                    item.vbox.pbar.setRange(0, thing.max_hp)
+                else:
+                    item.vbox.pbar.setRange(0, thing.hp)
+                self.update_encounter_text(item)
 
-            item.setSizeHint(item.vbox.sizeHint())
-            item.isSessionInitiative = tup[0].isSessionInitiative
+                item.setSizeHint(item.vbox.sizeHint())
+                item.isSessionInitiative = tup[0].isSessionInitiative
 
-            E.addItem(item)
-            E.setItemWidget(item, item.vbox)
+                Qlist.addItem(item)
+                Qlist.setItemWidget(item, item.vbox)
+        listOrderSet(Initiatives, E)
+        listOrderSet(Initiatives, V)
 
 
     def get_health_color(self, item):

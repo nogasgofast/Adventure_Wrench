@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'Acadamy_Dialog.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.9.3
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -47,7 +47,7 @@ class Ui_acadamy_dialog(object):
 
         self.treeWidget_all_templates = QTreeWidget(acadamy_dialog)
         __qtreewidgetitem = QTreeWidgetItem()
-        __qtreewidgetitem.setText(0, u"1");
+        __qtreewidgetitem.setText(0, u"1")
         self.treeWidget_all_templates.setHeaderItem(__qtreewidgetitem)
         self.treeWidget_all_templates.setObjectName(u"treeWidget_all_templates")
         self.treeWidget_all_templates.setStyleSheet(u"")

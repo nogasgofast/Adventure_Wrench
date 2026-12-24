@@ -4,14 +4,15 @@ A 5e compatible, table top turn tracker.
 A more detailed look:
 [Adventure Wrench How-To](https://www.nogasgofast.net/adventure-wrench/)
 
+## Download Here
+
+
 ## New Stuff
 
-- Version 3.x release!!!
-- Improved UI experience
-- Overhaul of item construction system.
-	+ < version 2.x "Current Game" and "Vault" items will be retained.
-	+ Going forward, I am removing complexity from creating vault items in favor of pushing that functionality into templates. You can still copy/pasta stat blocks into vault items so it remains fully configurable. But I have removed individual stat boxes and the roll button for the stats. Selecting the stat randomizer template now does the same thing.
-- There may have been a number of bugs that got squashed through this change or new bugs that have been created. Please create a issue if you want to help the project out, or say hi. I appreciate any feedback.
+- A install badge in case you want to download the app from here 
+- Version 3.1 release!!!
+- Improved UI experience _Again_
+- Fixed some typos and renamed things to make them more readable.
 
 ## Game Tracker
 The Main window for this program is the game tracker. It keeps tabs on important information, notes and marks about the current encounter. It's clean and easy to see what is going on at a glance.  
@@ -27,24 +28,21 @@ The vault is a repository of all unique things that can be copied into the curre
 
 ## Install instructions
 
-If you are running windows or linux, likely all you need
-is to look up the latest [Release](https://github.com/nogasgofast/Adventure_Wrench/releases) for your platform. 
+Linux users with flapak installed can access the application here:
 
-Then you can simply unzip and move the folder to where you want the files to be kept, and if you are so inclined you can make a shortcut at that time.
+[![Flathub Download](https://shields.io<package-name>)](https://flathub.org/en/apps/net.nogasgofast.adventure_wrench/install)
 
-The application and all of it's dependencies will be in a self-contained folder the executable file is "adventure_wrench".
-
-As of this writing I am working on a Flatpak distribution for linux which will have much better integration with linux systems.
+It's possible to prepare the application as a standalone app for windows and Linux. However at this time I am just doing Flathub releases. If there is any desire for stand-alone builds just let me know. 
 
 
-## Python install instructions
+## Python build instructions
 
 This application requires at least python 3.10, all versions before that are untested.
 
 On a local command line interface:
 git clone the project to a local folder.
 
-optionally create a virtual environment and make sure it's activated.
+Optionally create a virtual environment and make sure it's activated.
 
 cd src/
 pip install -r requirements.txt

@@ -30,4 +30,4 @@ modules:
       - type: git
         url: https://github.com/nogasgofast/Adventure_Wrench
         tag: v3.0.7
-        commit: dd6c0977343f8df1480248a9bd1ea09803bfef2c
+        commit: 5f788dc424edc0c6e01319a170923f38c5a66944

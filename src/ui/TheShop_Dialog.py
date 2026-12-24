@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'TheShop_Dialog.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.9.3
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -112,7 +112,7 @@ class Ui_TheShop(object):
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.treeWidget_templates = QTreeWidget(self.groupBox_templates)
         __qtreewidgetitem = QTreeWidgetItem()
-        __qtreewidgetitem.setText(0, u"1");
+        __qtreewidgetitem.setText(0, u"1")
         self.treeWidget_templates.setHeaderItem(__qtreewidgetitem)
         self.treeWidget_templates.setObjectName(u"treeWidget_templates")
         self.treeWidget_templates.setSelectionMode(QAbstractItemView.MultiSelection)

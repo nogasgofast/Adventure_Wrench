@@ -28,9 +28,48 @@
         <number>0</number>
        </property>
        <item>
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>### Current Game</string>
+         </property>
+         <property name="textFormat">
+          <enum>Qt::MarkdownText</enum>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButton_add_to_encounter">
+         <property name="toolTip">
+          <string>Add Selected Items to the Turn Tracker</string>
+         </property>
+         <property name="text">
+          <string>Copy</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButton_remove_from_encounter">
+         <property name="toolTip">
+          <string>Remove Selected items from Turn Tracker</string>
+         </property>
+         <property name="text">
+          <string>Erase</string>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QLabel" name="label_2">
          <property name="text">
-          <string>## Vault</string>
+          <string>### The Vault</string>
          </property>
          <property name="textFormat">
           <enum>Qt::MarkdownText</enum>
@@ -73,45 +112,6 @@
          </property>
          <property name="text">
           <string>Delete Item</string>
-         </property>
-         <property name="autoDefault">
-          <bool>false</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLabel" name="label">
-         <property name="text">
-          <string>### Current Encounter</string>
-         </property>
-         <property name="textFormat">
-          <enum>Qt::MarkdownText</enum>
-         </property>
-         <property name="alignment">
-          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="pushButton_add_to_encounter">
-         <property name="toolTip">
-          <string>Add Selected Items to Current Encounter</string>
-         </property>
-         <property name="text">
-          <string>Copy to Combat</string>
-         </property>
-         <property name="autoDefault">
-          <bool>false</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="pushButton_remove_from_encounter">
-         <property name="toolTip">
-          <string>Remove Selected items from Current Encounter</string>
-         </property>
-         <property name="text">
-          <string>Erase from Combat</string>
          </property>
          <property name="autoDefault">
           <bool>false</bool>

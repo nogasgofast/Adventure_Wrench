@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'Main_Window.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.9.3
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -25,7 +25,7 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(800, 777)
+        MainWindow.resize(800, 976)
         MainWindow.setAutoFillBackground(False)
         MainWindow.setStyleSheet(u"\n"
 "GDisplayWidget GProgressBar {\n"
@@ -116,8 +116,8 @@ class Ui_MainWindow(object):
         self.label_current_game = QLabel(self.centralwidget)
         self.label_current_game.setObjectName(u"label_current_game")
         self.label_current_game.setStyleSheet(u"")
-        self.label_current_game.setTextFormat(Qt.MarkdownText)
-        self.label_current_game.setAlignment(Qt.AlignCenter)
+        self.label_current_game.setTextFormat(Qt.TextFormat.MarkdownText)
+        self.label_current_game.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.horizontalLayout_head.addWidget(self.label_current_game)
 
@@ -141,15 +141,13 @@ class Ui_MainWindow(object):
         self.verticalLayout_3 = QVBoxLayout()
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
         self.listWidget_Encounter = QListWidget(self.centralwidget)
-        QListWidgetItem(self.listWidget_Encounter)
-        QListWidgetItem(self.listWidget_Encounter)
         self.listWidget_Encounter.setObjectName(u"listWidget_Encounter")
         font = QFont()
         font.setPointSize(20)
         self.listWidget_Encounter.setFont(font)
         self.listWidget_Encounter.setStyleSheet(u"")
-        self.listWidget_Encounter.setSelectionMode(QAbstractItemView.ExtendedSelection)
-        self.listWidget_Encounter.setViewMode(QListView.ListMode)
+        self.listWidget_Encounter.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        self.listWidget_Encounter.setViewMode(QListView.ViewMode.ListMode)
 
         self.verticalLayout_3.addWidget(self.listWidget_Encounter)
 
@@ -159,7 +157,7 @@ class Ui_MainWindow(object):
         self.verticalLayout = QVBoxLayout()
         self.verticalLayout.setSpacing(6)
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.verticalLayout.setSizeConstraint(QLayout.SetNoConstraint)
+        self.verticalLayout.setSizeConstraint(QLayout.SizeConstraint.SetNoConstraint)
         self.verticalLayout.setContentsMargins(-1, -1, 9, 0)
         self.pushButton_Inititave = QPushButton(self.centralwidget)
         self.pushButton_Inititave.setObjectName(u"pushButton_Inititave")
@@ -175,13 +173,22 @@ class Ui_MainWindow(object):
 
         self.verticalLayout.addWidget(self.pushButton_Inititave)
 
+        self.label_5 = QLabel(self.centralwidget)
+        self.label_5.setObjectName(u"label_5")
+
+        self.verticalLayout.addWidget(self.label_5)
+
         self.pushButton_players = QPushButton(self.centralwidget)
         self.pushButton_players.setObjectName(u"pushButton_players")
+        icon = QIcon(QIcon.fromTheme(u"list-add"))
+        self.pushButton_players.setIcon(icon)
 
         self.verticalLayout.addWidget(self.pushButton_players)
 
         self.pushButton_vault = QPushButton(self.centralwidget)
         self.pushButton_vault.setObjectName(u"pushButton_vault")
+        icon1 = QIcon(QIcon.fromTheme(u"document-open"))
+        self.pushButton_vault.setIcon(icon1)
 
         self.verticalLayout.addWidget(self.pushButton_vault)
 
@@ -192,8 +199,8 @@ class Ui_MainWindow(object):
         self.label_damage = QLabel(self.centralwidget)
         self.label_damage.setObjectName(u"label_damage")
         self.label_damage.setStyleSheet(u"")
-        self.label_damage.setTextFormat(Qt.MarkdownText)
-        self.label_damage.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignVCenter)
+        self.label_damage.setTextFormat(Qt.TextFormat.MarkdownText)
+        self.label_damage.setAlignment(Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter)
 
         self.verticalLayout.addWidget(self.label_damage)
 
@@ -208,7 +215,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.label_3.sizePolicy().hasHeightForWidth())
         self.label_3.setSizePolicy(sizePolicy)
         self.label_3.setStyleSheet(u"")
-        self.label_3.setAlignment(Qt.AlignCenter)
+        self.label_3.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.horizontalLayout_4.addWidget(self.label_3)
 
@@ -227,7 +234,7 @@ class Ui_MainWindow(object):
         self.label_4 = QLabel(self.centralwidget)
         self.label_4.setObjectName(u"label_4")
         self.label_4.setStyleSheet(u"")
-        self.label_4.setAlignment(Qt.AlignCenter)
+        self.label_4.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.horizontalLayout_2.addWidget(self.label_4)
 
@@ -315,15 +322,10 @@ class Ui_MainWindow(object):
 
         self.pushButton_remove = QPushButton(self.centralwidget)
         self.pushButton_remove.setObjectName(u"pushButton_remove")
+        icon2 = QIcon(QIcon.fromTheme(u"list-remove"))
+        self.pushButton_remove.setIcon(icon2)
 
         self.verticalLayout.addWidget(self.pushButton_remove)
-
-        self.label_2 = QLabel(self.centralwidget)
-        self.label_2.setObjectName(u"label_2")
-        self.label_2.setStyleSheet(u"")
-        self.label_2.setTextFormat(Qt.MarkdownText)
-
-        self.verticalLayout.addWidget(self.label_2)
 
         self.horizontalLayout_6 = QHBoxLayout()
         self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
@@ -363,33 +365,46 @@ class Ui_MainWindow(object):
 
         self.verticalLayout.addItem(self.verticalSpacer_2)
 
+        self.label = QLabel(self.centralwidget)
+        self.label.setObjectName(u"label")
+
+        self.verticalLayout.addWidget(self.label)
+
         self.horizontalLayout_5 = QHBoxLayout()
         self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
         self.pushButton_switch_game = QPushButton(self.centralwidget)
         self.pushButton_switch_game.setObjectName(u"pushButton_switch_game")
+        self.pushButton_switch_game.setIcon(icon1)
 
         self.horizontalLayout_5.addWidget(self.pushButton_switch_game)
-
-        self.pushButton_settings = QPushButton(self.centralwidget)
-        self.pushButton_settings.setObjectName(u"pushButton_settings")
-        icon = QIcon()
-        iconThemeName = u"accessories-text-editor"
-        if QIcon.hasThemeIcon(iconThemeName):
-            icon = QIcon.fromTheme(iconThemeName)
-        else:
-            icon.addFile(u".", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
-
-        self.pushButton_settings.setIcon(icon)
-
-        self.horizontalLayout_5.addWidget(self.pushButton_settings)
 
 
         self.verticalLayout.addLayout(self.horizontalLayout_5)
 
+        self.pushButton_new_game = QPushButton(self.centralwidget)
+        self.pushButton_new_game.setObjectName(u"pushButton_new_game")
+        self.pushButton_new_game.setIcon(icon)
+
+        self.verticalLayout.addWidget(self.pushButton_new_game)
+
+        self.pushButton_copy_game = QPushButton(self.centralwidget)
+        self.pushButton_copy_game.setObjectName(u"pushButton_copy_game")
+        icon3 = QIcon(QIcon.fromTheme(u"edit-copy"))
+        self.pushButton_copy_game.setIcon(icon3)
+
+        self.verticalLayout.addWidget(self.pushButton_copy_game)
+
+        self.pushButton_settings = QPushButton(self.centralwidget)
+        self.pushButton_settings.setObjectName(u"pushButton_settings")
+        icon4 = QIcon(QIcon.fromTheme(u"preferences-desktop"))
+        self.pushButton_settings.setIcon(icon4)
+
+        self.verticalLayout.addWidget(self.pushButton_settings)
+
         self.label_version = QLabel(self.centralwidget)
         self.label_version.setObjectName(u"label_version")
         self.label_version.setOpenExternalLinks(True)
-        self.label_version.setTextInteractionFlags(Qt.LinksAccessibleByKeyboard|Qt.LinksAccessibleByMouse)
+        self.label_version.setTextInteractionFlags(Qt.TextInteractionFlag.LinksAccessibleByKeyboard|Qt.TextInteractionFlag.LinksAccessibleByMouse)
 
         self.verticalLayout.addWidget(self.label_version)
 
@@ -410,21 +425,13 @@ class Ui_MainWindow(object):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Adventure Wrench", None))
         self.actionSave.setText(QCoreApplication.translate("MainWindow", u"Save", None))
         self.actionOpen.setText(QCoreApplication.translate("MainWindow", u"Open", None))
-        self.label_current_game.setText(QCoreApplication.translate("MainWindow", u"## Current Game", None))
+        self.label_current_game.setText(QCoreApplication.translate("MainWindow", u"## Current Campagin", None))
         self.label_alarm_notice.setText("")
-
-        __sortingEnabled = self.listWidget_Encounter.isSortingEnabled()
-        self.listWidget_Encounter.setSortingEnabled(False)
-        ___qlistwidgetitem = self.listWidget_Encounter.item(0)
-        ___qlistwidgetitem.setText(QCoreApplication.translate("MainWindow", u">> Player 1  HP: 300", None));
-        ___qlistwidgetitem1 = self.listWidget_Encounter.item(1)
-        ___qlistwidgetitem1.setText(QCoreApplication.translate("MainWindow", u"Player 2 HP: 300 ****xxxoooooyyy", None));
-        self.listWidget_Encounter.setSortingEnabled(__sortingEnabled)
-
 #if QT_CONFIG(tooltip)
         self.pushButton_Inititave.setToolTip(QCoreApplication.translate("MainWindow", u"sort and advannce selected item by initiative", None))
 #endif // QT_CONFIG(tooltip)
-        self.pushButton_Inititave.setText(QCoreApplication.translate("MainWindow", u"Advance Initiative", None))
+        self.pushButton_Inititave.setText(QCoreApplication.translate("MainWindow", u"Advance Turn", None))
+        self.label_5.setText(QCoreApplication.translate("MainWindow", u"Item:", None))
 #if QT_CONFIG(tooltip)
         self.pushButton_players.setToolTip(QCoreApplication.translate("MainWindow", u"Add players and simple things to the current game.", None))
 #endif // QT_CONFIG(tooltip)
@@ -433,9 +440,9 @@ class Ui_MainWindow(object):
         self.pushButton_vault.setToolTip(QCoreApplication.translate("MainWindow", u"A list of things you've created and more tools.", None))
 #endif // QT_CONFIG(tooltip)
         self.pushButton_vault.setText(QCoreApplication.translate("MainWindow", u"Vault", None))
-        self.label_damage.setText(QCoreApplication.translate("MainWindow", u"### Selected Item:", None))
-        self.label_3.setText(QCoreApplication.translate("MainWindow", u"Initiative", None))
-        self.label_4.setText(QCoreApplication.translate("MainWindow", u"HP", None))
+        self.label_damage.setText(QCoreApplication.translate("MainWindow", u"Selected Item(s):", None))
+        self.label_3.setText(QCoreApplication.translate("MainWindow", u"Priority", None))
+        self.label_4.setText(QCoreApplication.translate("MainWindow", u"Health", None))
         self.pushButton_heal_1.setText(QCoreApplication.translate("MainWindow", u"+1", None))
         self.pushButton_heal_3.setText(QCoreApplication.translate("MainWindow", u"+3", None))
         self.pushButton_heal_5.setText(QCoreApplication.translate("MainWindow", u"+5", None))
@@ -453,7 +460,6 @@ class Ui_MainWindow(object):
 #endif // QT_CONFIG(tooltip)
         self.pushButton_toggle_expand.setText(QCoreApplication.translate("MainWindow", u"Group-up Toggle", None))
         self.pushButton_remove.setText(QCoreApplication.translate("MainWindow", u"Remove", None))
-        self.label_2.setText(QCoreApplication.translate("MainWindow", u"Status labels:", None))
 #if QT_CONFIG(tooltip)
         self.pushButton_cross.setToolTip(QCoreApplication.translate("MainWindow", u"cycles on 3rd press", None))
 #endif // QT_CONFIG(tooltip)
@@ -470,11 +476,23 @@ class Ui_MainWindow(object):
         self.pushButton_w_star.setToolTip(QCoreApplication.translate("MainWindow", u"cycles on 6th press", None))
 #endif // QT_CONFIG(tooltip)
         self.pushButton_w_star.setText(QCoreApplication.translate("MainWindow", u"\u2606", None))
-        self.pushButton_switch_game.setText(QCoreApplication.translate("MainWindow", u"Switch Game", None))
+        self.label.setText(QCoreApplication.translate("MainWindow", u"Saved Campagins:", None))
 #if QT_CONFIG(tooltip)
-        self.pushButton_settings.setToolTip(QCoreApplication.translate("MainWindow", u"Settings", None))
+        self.pushButton_switch_game.setToolTip(QCoreApplication.translate("MainWindow", u"Save changes and switch to new campagin", None))
 #endif // QT_CONFIG(tooltip)
-        self.pushButton_settings.setText("")
+        self.pushButton_switch_game.setText(QCoreApplication.translate("MainWindow", u"Switch", None))
+#if QT_CONFIG(tooltip)
+        self.pushButton_new_game.setToolTip(QCoreApplication.translate("MainWindow", u"Save changes and create a new blank campaign", None))
+#endif // QT_CONFIG(tooltip)
+        self.pushButton_new_game.setText(QCoreApplication.translate("MainWindow", u"New", None))
+#if QT_CONFIG(tooltip)
+        self.pushButton_copy_game.setToolTip(QCoreApplication.translate("MainWindow", u"Copy this campagin and swith to the new one.", None))
+#endif // QT_CONFIG(tooltip)
+        self.pushButton_copy_game.setText(QCoreApplication.translate("MainWindow", u"Copy", None))
+#if QT_CONFIG(tooltip)
+        self.pushButton_settings.setToolTip(QCoreApplication.translate("MainWindow", u"Settings & Feedback", None))
+#endif // QT_CONFIG(tooltip)
+        self.pushButton_settings.setText(QCoreApplication.translate("MainWindow", u"Settings + Help", None))
         self.label_version.setText(QCoreApplication.translate("MainWindow", u"Checking Version...", None))
     # retranslateUi
 
